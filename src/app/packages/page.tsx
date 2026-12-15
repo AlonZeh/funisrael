@@ -4,7 +4,7 @@ import { PackagesPageContent } from "@/components/packages/packages-page-content
 export const metadata: Metadata = {
   title: "החבילות שלנו — מתנפחים להשכרה",
   description:
-    "חבילות השכרת מתנפחים של FUN-ISRAEL — ימי הולדת, מים, פעוטות, פרימיום, אינדור, Combo משפחתי ועוד. השכרה ל-12 שעות, איסוף עצמי מדרך יבנה 52.",
+    "חבילות השכרת מתנפחים של FUN-ISRAEL — ימי הולדת, מים, פעוטות, פרימיום, אינדור, Combo משפחתי ועוד. השכרה ל-12 שעות, איסוף עצמי מרחוב ההתיישבות 5 בראשון לציון.",
   keywords: [
     "חבילות מתנפחים",
     "השכרת מתנפחים לימי הולדת",

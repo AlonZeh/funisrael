@@ -37,7 +37,7 @@ export const dictionaries = {
       eyebrow: "החבילות שלנו",
       title: "חבילות השכרה — בנויות סביב האירוע שלכם",
       subtitle:
-        "בחרו חבילה לפי גיל הילדים, גודל האירוע, עונה ותקציב. כל ההשכרות הן ל-12 שעות, באיסוף עצמי מדרך יבנה 52.",
+        "בחרו חבילה לפי גיל הילדים, גודל האירוע, עונה ותקציב. כל ההשכרות הן ל-12 שעות, באיסוף עצמי מרחוב ההתיישבות 5 בראשון לציון.",
       filterAll: "הכל",
       includes: "מה כלול",
       bestFor: "למי מתאים",
@@ -138,7 +138,7 @@ export const dictionaries = {
       eyebrow: "Our packages",
       title: "Rental packages — built around your event",
       subtitle:
-        "Pick a package by your kids' age, event size, season, and budget. Every rental is 12 hours, self-pickup from Derech Yavne 52.",
+        "Pick a package by your kids' age, event size, season, and budget. Every rental is 12 hours, self-pickup from 5 HaHityashvut St., Rishon LeZion.",
       filterAll: "All",
       includes: "What's included",
       bestFor: "Best for",
@@ -243,7 +243,7 @@ export const dictionaries = {
       eyebrow: "Наши пакеты",
       title: "Пакеты аренды — под ваше мероприятие",
       subtitle:
-        "Выбирайте по возрасту детей, размеру праздника, сезону и бюджету. Все аренды — 12 часов, самовывоз с Дерех Явне 52.",
+        "Выбирайте по возрасту детей, размеру праздника, сезону и бюджету. Все аренды — 12 часов, самовывоз с ул. ха-Итьяшвут 5, Ришон-ле-Цион.",
       filterAll: "Все",
       includes: "Что входит",
       bestFor: "Кому подходит",
@@ -316,7 +316,16 @@ export const dictionaries = {
   }
 } as const;
 
-export type Dictionary = (typeof dictionaries)["he"];
+/**
+ * Widens the `as const` literal strings to `string` so the English and
+ * Russian dictionaries are assignable, while still requiring every locale
+ * to carry exactly the same keys as the Hebrew source of truth.
+ */
+type Widen<T> = T extends string
+  ? string
+  : { readonly [K in keyof T]: Widen<T[K]> };
+
+export type Dictionary = Widen<(typeof dictionaries)["he"]>;
 
 export function getDictionary(locale: Locale): Dictionary {
   return dictionaries[locale];

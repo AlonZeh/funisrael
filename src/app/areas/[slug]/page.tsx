@@ -195,7 +195,7 @@ export default function AreaPage({ params }: Params) {
           <div className="rounded-3xl bg-ink-800 text-cream-50 p-5">
             <p className="font-display font-bold text-white">{area.name}</p>
             <p className="text-sm text-cream-200/85 mt-1">
-              נקודת איסוף בדרך יבנה 52, רחובות. אנחנו זמינים בוואטסאפ ב-
+              נקודת איסוף ברחוב ההתיישבות 5, ראשון לציון. אנחנו זמינים בוואטסאפ ב-
               {siteConfig.phone}.
             </p>
             <a

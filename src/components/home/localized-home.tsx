@@ -24,21 +24,21 @@ export function LocalizedHome() {
       eyebrow: "Premium inflatable experiences for families",
       title: ["The birthday your kids will remember —", "stress-free."],
       lead:
-        "Premium, clean, and styled inflatables. 12-hour rentals, self-pickup from Derech Yavne 52 — confirm a date on WhatsApp and we'll handle the rest.",
+        "Premium, clean, and styled inflatables. 12-hour rentals, self-pickup from 5 HaHityashvut St., Rishon LeZion — confirm a date on WhatsApp and we'll handle the rest.",
       whatsappPrompt: "Hi, I'd love a package recommendation 🎈"
     },
     ru: {
       eyebrow: "Премиум-аренда батутов для семей",
       title: ["День рождения, который запомнят —", "без хлопот."],
       lead:
-        "Премиум, чистые и стильные батуты. Аренда 12 часов, самовывоз с Дерех Явне 52 — согласуем дату в WhatsApp, остальное на нас.",
+        "Премиум, чистые и стильные батуты. Аренда 12 часов, самовывоз с ул. ха-Итьяшвут 5, Ришон-ле-Цион — согласуем дату в WhatsApp, остальное на нас.",
       whatsappPrompt: "Здравствуйте, посоветуйте пакет 🎈"
     },
     he: {
       eyebrow: "חוויות מתנפחים פרימיום למשפחות",
       title: ["יום ההולדת שהילדים יזכרו —", "בלי מאמץ."],
       lead:
-        "מתנפחים יוקרתיים, נקיים ומעוצבים. השכרה ל-12 שעות, איסוף עצמי מדרך יבנה 52.",
+        "מתנפחים יוקרתיים, נקיים ומעוצבים. השכרה ל-12 שעות, איסוף עצמי מרחוב ההתיישבות 5 בראשון לציון.",
       whatsappPrompt: "היי, אשמח להמלצה למתנפח 🎈"
     }
   } as const;

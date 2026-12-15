@@ -23,7 +23,7 @@ export const serviceAreas: ServiceArea[] = [
     name: "רחובות",
     keyword: "השכרת מתנפחים ברחובות",
     driveMinutes: 0,
-    blurb: "העיר הביתית שלנו — איסוף מהיר בדרך יבנה 52.",
+    blurb: "העיר הביתית שלנו — איסוף עצמי בנסיעה קצרה, מרחוב ההתיישבות 5 בראשון לציון.",
     pageReady: true
   },
   {

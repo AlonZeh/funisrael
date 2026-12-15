@@ -7,6 +7,7 @@ export function OrganizationSchema() {
     "@type": "LocalBusiness",
     name: siteConfig.name,
     image: `${siteConfig.url}/og.png`,
+    logo: `${siteConfig.url}/icon.png`,
     url: siteConfig.url,
     telephone: siteConfig.phone,
     address: {

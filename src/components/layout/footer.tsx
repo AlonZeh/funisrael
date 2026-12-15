@@ -76,6 +76,19 @@ export function Footer() {
           <p>© {new Date().getFullYear()} FUN-ISRAEL. כל הזכויות שמורות.</p>
           <p>אתר זה לא משמש לרכישה — להזמנת מתנפח השאירו פרטים או לחצו על וואטסאפ.</p>
         </div>
+
+        <p className="mt-4 text-center text-xs text-cream-200/60">
+          נבנה על ידי{" "}
+          <a
+            href="https://baluq.ai"
+            target="_blank"
+            rel="noopener"
+            dir="ltr"
+            className="font-semibold text-cream-100 underline underline-offset-2 hover:text-white"
+          >
+            BALUQ.AI
+          </a>
+        </p>
       </div>
     </footer>
   );

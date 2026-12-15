@@ -10,11 +10,18 @@ export function AdminLogin() {
   const login = useAdminStore((s) => s.login);
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
+  const [busy, setBusy] = useState(false);
 
-  function handleSubmit(e: React.FormEvent) {
+  async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    const ok = login(password);
-    if (!ok) setError("סיסמה שגויה — נסו שוב");
+    if (busy) return;
+    setBusy(true);
+    const result = await login(password);
+    setBusy(false);
+    if (result === "invalid") setError("סיסמה שגויה — נסו שוב");
+    else if (result === "not-configured")
+      setError("פאנל הניהול עדיין לא הופעל — יש להגדיר סיסמה בהגדרות האחסון.");
+    else if (result === "error") setError("שגיאת תקשורת — נסו שוב בעוד רגע");
   }
 
   return (
@@ -43,12 +50,13 @@ export function AdminLogin() {
                 className="input pr-9"
                 placeholder="••••••••"
                 autoFocus
+                autoComplete="current-password"
               />
             </div>
           </label>
           {error && <p className="text-sm text-brand-600">{error}</p>}
-          <button type="submit" className="btn-brand w-full">
-            כניסה
+          <button type="submit" className="btn-brand w-full" disabled={busy}>
+            {busy ? "בודק…" : "כניסה"}
           </button>
         </form>
 

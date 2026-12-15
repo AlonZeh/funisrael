@@ -7,7 +7,7 @@ export const siteConfig = {
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://fun-israel.com",
   whatsapp: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "972509331313",
   phone: process.env.NEXT_PUBLIC_PHONE_NUMBER ?? "050-933-1313",
-  pickupAddress: process.env.NEXT_PUBLIC_PICKUP_ADDRESS ?? "דרך יבנה 52",
+  pickupAddress: process.env.NEXT_PUBLIC_PICKUP_ADDRESS ?? "רחוב ההתיישבות 5, ראשון לציון",
   rentalDurationHours: 12,
   ogImage: "/og.png",
   locale: "he_IL",

@@ -85,8 +85,8 @@ Vercel נוצרה על ידי הצוות שיצר את Next.js, ומכוונת �
    | `NEXT_PUBLIC_SITE_URL` | `https://your-project.vercel.app` (זמני, נחליף בשלב 4) |
    | `NEXT_PUBLIC_WHATSAPP_NUMBER` | `972509331313` |
    | `NEXT_PUBLIC_PHONE_NUMBER` | `050-933-1313` |
-   | `NEXT_PUBLIC_PICKUP_ADDRESS` | `דרך יבנה 52` |
-   | `NEXT_PUBLIC_ADMIN_PASSWORD` | סיסמת אדמין חזקה (שנו מברירת המחדל!) |
+   | `NEXT_PUBLIC_PICKUP_ADDRESS` | `רחוב ההתיישבות 5, ראשון לציון` |
+   | `ADMIN_PASSWORD` | סיסמת אדמין חזקה, 8 תווים לפחות. נבדקת בשרת בלבד; בלי המשתנה פאנל הניהול סגור |
    | `RESEND_API_KEY` | (נמלא בשלב 5) |
    | `RESERVATION_NOTIFICATION_EMAIL` | `zehavialon4@gmail.com` |
    | `RESERVATION_FROM_EMAIL` | `FUN-ISRAEL <onboarding@resend.dev>` |
@@ -299,7 +299,7 @@ NEXT_PUBLIC_SITE_URL = https://fun-israel.com
 ### בדיקת אבטחה ופרטיות
 
 - [ ] `https://fun-israel.com/admin` דורש סיסמה.
-- [ ] שינוי הסיסמה ב-`NEXT_PUBLIC_ADMIN_PASSWORD` תפס אחרי redeploy.
+- [ ] שינוי הסיסמה ב-`ADMIN_PASSWORD` תפס אחרי redeploy.
 - [ ] עמודי `/cart` ו-`/reserve` לא מופיעים ב-`/sitemap.xml` (אישית
       בדקתי — disallow ב-robots).
 - [ ] טופס השיריון לא מבקש פרטי אשראי.
@@ -374,7 +374,7 @@ void fetch("https://formspree.io/f/<YOUR_ID>", { ... })
 
 ### מישהו פוגע באתר / השכרות פיקטיביות
 
-- ה-admin password צריך להיות חזק (לא `funisrael2026`).
+- ה-admin password (`ADMIN_PASSWORD`) צריך להיות חזק וייחודי.
 - שקלו להוסיף [rate limiting](https://vercel.com/docs/concepts/edge-network/rate-limiting)
   ל-`/api/reservation` (פיצ׳ר עתידי).
 - ה-API route דוחה payload לא תקין (חסר שם/טלפון/אישור תנאים).
@@ -388,10 +388,10 @@ void fetch("https://formspree.io/f/<YOUR_ID>", { ... })
 NEXT_PUBLIC_SITE_URL=https://fun-israel.com
 NEXT_PUBLIC_WHATSAPP_NUMBER=972509331313
 NEXT_PUBLIC_PHONE_NUMBER=050-933-1313
-NEXT_PUBLIC_PICKUP_ADDRESS=דרך יבנה 52
+NEXT_PUBLIC_PICKUP_ADDRESS=רחוב ההתיישבות 5, ראשון לציון
 
 # אבטחת אדמין — שנו לפני production
-NEXT_PUBLIC_ADMIN_PASSWORD=<סיסמה-חזקה-משלכם>
+ADMIN_PASSWORD=<סיסמה-חזקה-משלכם>
 
 # מייל — אופציונלי, אם לא מוגדר הטופס עדיין עובד דרך WhatsApp
 RESEND_API_KEY=re_...

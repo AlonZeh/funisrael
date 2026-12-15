@@ -25,9 +25,9 @@ export const packageFaqs: PackageFAQ[] = [
       ru: "Есть ли доставка?"
     },
     a: {
-      he: "בשלב זה המודל הוא איסוף עצמי מדרך יבנה 52.",
-      en: "Currently we operate on a self-pickup model from Derech Yavne 52.",
-      ru: "Сейчас работаем по модели самовывоза с Дерех Явне 52."
+      he: "בשלב זה המודל הוא איסוף עצמי מרחוב ההתיישבות 5 בראשון לציון.",
+      en: "Currently we operate on a self-pickup model from 5 HaHityashvut St., Rishon LeZion.",
+      ru: "Сейчас работаем по модели самовывоза с ул. ха-Итьяшвут 5, Ришон-ле-Цион."
     }
   },
   {

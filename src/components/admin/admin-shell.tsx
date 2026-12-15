@@ -30,11 +30,16 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const isAuthenticated = useAdminStore((s) => s.isAuthenticated);
   const logout = useAdminStore((s) => s.logout);
+  const refresh = useAdminStore((s) => s.refresh);
   const [mounted, setMounted] = useState(false);
 
-  useEffect(() => setMounted(true), []);
+  useEffect(() => {
+    setMounted(true);
+    void refresh();
+  }, [refresh]);
 
-  if (!mounted) return null;
+  // Wait for the server to confirm the session before showing anything.
+  if (!mounted || isAuthenticated === null) return null;
   if (!isAuthenticated) return <AdminLogin />;
 
   return (
@@ -72,7 +77,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
             </Link>
             <button
               type="button"
-              onClick={logout}
+              onClick={() => void logout()}
               className="flex items-center gap-2 w-full rounded-2xl px-3 py-2.5 text-sm font-medium text-ink-500 hover:text-brand-600 hover:bg-brand-50 transition"
             >
               <LogOut className="h-4 w-4" />

@@ -25,7 +25,7 @@ npm run typecheck
 | `NEXT_PUBLIC_WHATSAPP_NUMBER` | E.g. `972509331313` |
 | `NEXT_PUBLIC_PHONE_NUMBER` | Display phone number |
 | `NEXT_PUBLIC_PICKUP_ADDRESS` | Pickup address |
-| `NEXT_PUBLIC_ADMIN_PASSWORD` | Admin password (default `funisrael2026` — change!) |
+| `ADMIN_PASSWORD` | Server-only admin password, 8+ characters. Checked by `/api/admin/login`; never sent to the browser. If unset, the admin panel is closed |
 | `RESEND_API_KEY` | Server-only. Enables `/api/reservation` to email submissions |
 | `RESERVATION_NOTIFICATION_EMAIL` | Where reservation submissions go (default `zehavialon4@gmail.com`) |
 | `RESERVATION_FROM_EMAIL` | Sender. Start with Resend sandbox, swap to your verified domain |
@@ -233,7 +233,7 @@ export const communityPopupConfig = {
 
 ## Admin panel
 
-`/admin` (default password `funisrael2026`).
+`/admin` — the password is the server-only `ADMIN_PASSWORD` environment variable (no default; the panel is closed until it is set).
 
 Sections:
 - **סקירה** — dashboard stats
@@ -555,7 +555,7 @@ The `/terms` route has been rebuilt as a polished, mobile-first, RTL Hebrew page
 - Footer "משפטי" column already linked to `/terms`
 - Summary cards on the page itself link to anchors in the full sections
 
-> Note: the terms text references **רחוב ההתיישבות 5, ראשון לציון** as the pickup address (verbatim from the legal source). The rest of the site still uses **דרך יבנה 52** (the placeholder from initial scaffolding via `siteConfig.pickupAddress`). When the live business decides on the canonical pickup address, update both `src/lib/site.ts` and `src/lib/terms-content.ts` for consistency.
+> Note: the pickup address is **רחוב ההתיישבות 5, ראשון לציון** everywhere (terms, reservation flow, site config, articles). To change it, update `src/lib/site.ts`, `src/lib/terms-content.ts` and search the content files for the old address.
 
 ### Reservation flow (`/cart` + `/reserve`)
 
@@ -637,7 +637,7 @@ The contact step includes a required checkbox: **"קראתי ואישרתי את
 
 1. **City landing pages** for Rehovot, Ness Ziona, Yavne, Gedera, Mazkeret Batya, Kiryat Ekron — flip `pageReady: true` in `src/lib/areas.ts` and write unique `AreaContent` entries per city (no copy-paste). Each city should mention 2-3 wave-3/4 articles that fit its profile.
 2. **"FAQ Hub" page optimised for AI search** — `/faq-hub` that aggregates every FAQ from every article (40 articles × 4-6 questions ≈ 200+ answer-first Q&A pairs) into one searchable page with broad `FAQPage` JSON-LD. AI tools (Perplexity, ChatGPT search, Gemini) will treat this as authoritative.
-3. **Google Business Profile weekly post plan** — claim GBP at דרך יבנה 52 with categories ("Party equipment rental", "Children's party service"), business hours, photos. Set up a 12-week post calendar that surfaces one wave-3/4 article per week, rotating seasonal topics (Passover, summer, end of year, winter, etc.).
+3. **Google Business Profile weekly post plan** — claim GBP at רחוב ההתיישבות 5, ראשון לציון with categories ("Party equipment rental", "Children's party service"), business hours, photos. Set up a 12-week post calendar that surfaces one wave-3/4 article per week, rotating seasonal topics (Passover, summer, end of year, winter, etc.).
 4. **Product image SEO + alt-text optimization** — replace Unsplash placeholders in `src/lib/seed-products.ts`, `src/lib/packages/data.ts`, and `src/lib/articles/seed.ts` with real photography. Hebrew-transliterated filenames (`mitnapeach-mayim-kayitz.jpg`), unique alt per locale, `next/image` sizes optimised for mobile.
 5. **Review collection flow after each rental** — automate a WhatsApp follow-up 24h after return with a one-click Google review link. Once 20+ reviews collected, enrich `ProductSchema` with `aggregateRating` (never fabricate).
 6. **Seasonal landing pages** — time-bound campaign pages that aggregate the relevant article cluster:
