@@ -1,10 +1,5 @@
 # Netlify build settings for the FUN-ISRAEL Next.js site.
+# The Next.js runtime is detected and installed by Netlify automatically.
 [build]
   command = "npm run build"
   publish = ".next"
-
-[build.environment]
-  NODE_VERSION = "20"
-
-[[plugins]]
-  package = "@netlify/plugin-nextjs"
